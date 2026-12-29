@@ -1,145 +1,83 @@
-<!DOCTYPE html>
-<html lang="bn">
+<!doctype html>
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NAYEEM AI</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100b17">
+<title>NAYEEM AI — Amar Club Signal Analysis</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#10091b;color:white;font-family:Arial,sans-serif}
-.logo{
-position:fixed;top:20px;left:15px;width:76px;height:76px;
-border:3px solid #e9b949;border-radius:50%;background:#21102f;
-color:#ffd76b;font-size:35px;z-index:10;cursor:pointer;
-box-shadow:0 0 12px #a66aff
-}
-.panel{
-display:none;position:fixed;z-index:9;inset:12px;
-overflow:auto;border:3px solid #e7b63f;border-radius:25px;
-padding:15px;background:linear-gradient(145deg,#160b28,#080610);
-box-shadow:0 0 18px #a66aff;
-}
-.panel.open{display:block}
-.header{text-align:center;color:#ffd45c;font-size:27px;font-weight:bold}
-.sub{text-align:center;color:#ddd;margin:8px}
-.close{float:right;background:#6b208c;color:white;border:0;
-border-radius:50%;padding:10px;font-size:20px}
-.stats,.section{
-border:2px solid #b98532;border-radius:15px;padding:12px;
-margin:12px 0;background:#170e25;text-align:center
-}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.stat{font-size:14px}.value{font-size:22px;color:#ffd45c;font-weight:bold}
-h3{color:#e9c15d;margin:8px}
-button{cursor:pointer}
-.times{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.times button{padding:13px 3px;border:2px solid #9149c8;
-border-radius:12px;background:#211034;color:white;font-weight:bold}
-.times button.active{background:#e5b83d;color:#160c20;border-color:#ffe58a}
-.signal{font-size:43px;font-weight:bold;color:#ddd;padding:12px}
-.status{font-size:23px;font-weight:bold;color:#ffd45c}
-.hide{background:#1769bd;color:white;border:0;border-radius:12px;padding:12px 28px}
-.note{font-size:12px;color:#bdb2c8;line-height:1.5}
+:root{--bg:#100b17;--panel:#191022;--gold:#e8bd62;--gold2:#ffdf91;--purple:#70418f;--muted:#b9afc4;--green:#63c58a;--red:#df6868}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0,#30203f 0,#100b17 55%);color:#f8f3fa;font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;min-height:100vh}
+.launcher{position:fixed;z-index:20;left:16px;top:16px;width:78px;height:78px;border-radius:50%;border:3px solid var(--gold);background:linear-gradient(145deg,#39204d,#100b17);box-shadow:0 0 0 4px #6f438b55,0 0 22px #c69a4b66;color:var(--gold2);font-size:35px;cursor:pointer}
+.launcher small{display:block;font-size:8px;letter-spacing:.5px;color:#fff;font-weight:800}
+.panel{display:none;position:fixed;z-index:15;inset:10px;max-width:760px;margin:auto;overflow:auto;padding:14px;border:2px solid var(--gold);border-radius:25px;background:linear-gradient(155deg,#21152d,#0e0a14 70%);box-shadow:0 0 24px #c99b4b44}
+.panel.open{display:block}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:clamp(23px,5vw,34px);font-weight:900;letter-spacing:1px;color:var(--gold2);text-shadow:0 2px 12px #b77c3d55}.sub{font-size:11px;color:#d7c7e3;letter-spacing:1.2px}.close{border:1px solid var(--gold);border-radius:50%;background:#281832;color:white;width:42px;height:42px;font-size:22px}
+.rule{height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:12px 0}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.tile,.section{border:1px solid #9c753e;border-radius:15px;background:linear-gradient(145deg,#24172f,#120d19);padding:12px}.tile{text-align:center}.tile b{display:block;color:var(--gold2);font-size:22px;margin-top:3px}.label{font-size:11px;color:var(--muted);letter-spacing:1px}
+.section{margin-top:10px}.section h2{font-size:14px;letter-spacing:1px;color:var(--gold2);margin:0 0 10px}
+.rating{text-align:center;font-weight:900;font-size:20px;letter-spacing:1.5px}.rating.good{color:#9be6b2}.rating.bad{color:#ff9292}.rating.vgood{color:#ffe29a}.rating.unknown{color:#d1c5d8}
+.times{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.times button{padding:12px 3px;border-radius:11px;border:1px solid #9263ad;background:#241632;color:white;font-weight:750}.times button.active{background:linear-gradient(135deg,#e9c36f,#9e7130);color:#1b1220;border-color:#ffe3a0}
+.signal{text-align:center;font-size:clamp(36px,9vw,54px);font-weight:950;letter-spacing:2px;color:#e8dce9}.signal.wait{font-size:32px;color:#d8c7df}.count{text-align:center;color:var(--gold2);font-size:24px;font-weight:800;margin-top:3px}
+.result{text-align:center;font-weight:800;color:#d7c9df}.history{color:var(--muted);font-size:13px;line-height:1.6}.actions{text-align:center;margin:14px}.hide{border:1px solid #8d6aa7;border-radius:12px;background:#302044;color:white;font-weight:800;padding:12px 34px}
+.note{font-size:11px;line-height:1.5;color:#a99db4;margin:10px 2px 2px}
+@media(min-width:650px){.panel{inset:20px auto;width:min(92vw,700px);padding:20px}.stats{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
-
-<button class="logo" onclick="togglePanel()">👑</button>
-
-<main class="panel" id="panel">
-<button class="close" onclick="togglePanel()">✕</button>
-<div class="header">👑 NAYEEM AI</div>
-<div class="sub">AMAR CLUB SIGNAL ANALYSIS</div>
-
-<div class="stats">
- <div class="stat">WIN RATE<div class="value" id="rate">--</div></div>
- <div class="stat">ACCURACY<div class="value">--</div></div>
- <div class="stat">TOTAL WIN<div class="value">--</div></div>
- <div class="stat">TOTAL LOSS<div class="value">--</div></div>
-</div>
-
-<div class="section">
-<h3>PERFORMANCE</h3>
-<div class="status" id="rating">ডেটা অপেক্ষমাণ</div>
-</div>
-
-<div class="section">
-<h3>⏱ SELECT TIME</h3>
-<div class="times">
-<button onclick="setTime(15,this)">15s</button>
-<button onclick="setTime(30,this)">30s</button>
-<button onclick="setTime(45,this)">45s</button>
-<button class="active" onclick="setTime(60,this)">1 Min</button>
-<button onclick="setTime(180,this)">3 Min</button>
-<button onclick="setTime(300,this)">5 Min</button>
-</div>
-</div>
-
-<div class="section">
-<h3>NEXT SIGNAL</h3>
-<div class="signal" id="signal">WAIT</div>
-<div>COUNTDOWN: <span id="clock">01:00</span></div>
-</div>
-
-<div class="section">
-<h3>RESULT</h3>
-<div id="result">PENDING</div>
-</div>
-
-<div class="section">
-<h3>SIGNAL HISTORY</h3>
-<div id="history">এখনো কোনো যাচাইকৃত ফল নেই</div>
-</div>
-
-<p class="note">
-এটি প্রাথমিক UI। Amar Club-এর অনুমোদিত লাইভ ডেটা সংযোগ এখনো করা হয়নি।
-তাই কোনো বানানো BIG/SMALL সিগন্যাল বা Win Rate দেখানো হচ্ছে না।
-</p>
-<div style="text-align:center">
-<button class="hide" onclick="togglePanel()">HIDE</button>
-</div>
+<button class="launcher" id="launcher" aria-label="Open NAYEEM AI panel">👑<small>NAYEEM AI</small></button>
+<main class="panel" id="panel" aria-label="NAYEEM AI signal panel">
+ <div class="top"><div><div class="brand">👑 NAYEEM AI</div><div class="sub">AMAR CLUB SIGNAL ANALYSIS</div></div><button class="close" id="close" aria-label="Hide panel">×</button></div>
+ <div class="rule"></div>
+ <div class="stats">
+  <div class="tile"><span class="label">WIN RATE</span><b id="winRate">—</b></div>
+  <div class="tile"><span class="label">ACCURACY</span><b id="accuracy">—</b></div>
+  <div class="tile"><span class="label">TOTAL WIN</span><b id="wins">—</b></div>
+  <div class="tile"><span class="label">TOTAL LOSS</span><b id="losses">—</b></div>
+ </div>
+ <section class="section"><h2>PERFORMANCE</h2><div class="rating unknown" id="rating">INSUFFICIENT DATA</div></section>
+ <section class="section"><h2>SELECT TIME</h2><div class="times" id="times">
+  <button data-seconds="15">15s</button><button data-seconds="30">30s</button><button data-seconds="45">45s</button>
+  <button data-seconds="60" class="active">1 Min</button><button data-seconds="180">3 Min</button><button data-seconds="300">5 Min</button>
+ </div></section>
+ <section class="section"><h2>NEXT SIGNAL</h2><div class="signal wait" id="signal">WAIT</div><div class="count" id="countdown">01:00</div><div class="result" id="result">No verified live signal source connected</div></section>
+ <section class="section"><h2>SIGNAL HISTORY</h2><div class="history" id="history">No verified results yet.</div></section>
+ <p class="note">This interface does not invent signals or performance figures. Connect an authorized Amar Club data source before displaying BIG/SMALL predictions. Performance labels require at least 5 settled results: 70–79% BAD, 80–94% GOOD, 95%+ VERY GOOD.</p>
+ <div class="actions"><button class="hide" id="hide">HIDE PANEL</button></div>
 </main>
-
 <script>
-let seconds=60;
-let remaining=60;
-let timer=null;
-
-function togglePanel(){
- document.getElementById("panel").classList.toggle("open");
-}
-
-function setTime(value,button){
- seconds=value;
- remaining=value;
- document.querySelectorAll(".times button").forEach(b=>b.classList.remove("active"));
- button.classList.add("active");
- showClock();
-}
-
-function showClock(){
- let m=Math.floor(remaining/60);
- let s=remaining%60;
- document.getElementById("clock").textContent=
- String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
-}
-
-function tick(){
- remaining--;
- if(remaining<0) remaining=seconds;
- showClock();
-}
-timer=setInterval(tick,1000);
-showClock();
-
-function setPerformance(percent){
- document.getElementById("rate").textContent=percent+"%";
- let label="ডেটা পর্যাপ্ত নয়";
- if(percent>=70 && percent<=79) label="BAD";
- else if(percent>=80 && percent<=94) label="GOOD";
- else if(percent>=95 && percent<=100) label="VERY GOOD";
- document.getElementById("rating").textContent=label;
-}
+(()=> {
+ const panel=document.getElementById('panel'), launcher=document.getElementById('launcher');
+ const open=()=>{panel.classList.add('open');launcher.style.display='none'};
+ const hide=()=>{panel.classList.remove('open');launcher.style.display='block'};
+ launcher.addEventListener('click',open);
+ document.getElementById('close').addEventListener('click',hide);
+ document.getElementById('hide').addEventListener('click',hide);
+ let duration=60,remaining=60;
+ const clock=document.getElementById('countdown');
+ function drawClock(){const m=Math.floor(remaining/60),s=remaining%60;clock.textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')}
+ document.querySelectorAll('#times button').forEach(btn=>btn.addEventListener('click',()=>{
+  document.querySelectorAll('#times button').forEach(x=>x.classList.remove('active'));
+  btn.classList.add('active');duration=Number(btn.dataset.seconds);remaining=duration;drawClock();
+ }));
+ setInterval(()=>{remaining=remaining>0?remaining-1:duration;drawClock()},1000);drawClock();
+ // Backend status/performance can be wired after confirming the deployed API URL.
+ const API_BASE=window.NAYEEM_API_BASE||'';
+ async function loadPerformance(){
+  if(!API_BASE)return;
+  try{
+   const r=await fetch(API_BASE+'/api/performance');if(!r.ok)return;
+   const d=await r.json();
+   if(d.win_rate_percent!==null){
+    document.getElementById('winRate').textContent=d.win_rate_percent+'%';
+    document.getElementById('accuracy').textContent=d.accuracy_percent+'%';
+    document.getElementById('wins').textContent=d.wins;
+    document.getElementById('losses').textContent=d.losses;
+    const el=document.getElementById('rating');el.textContent=d.performance;
+    el.className='rating '+(d.performance==='BAD'?'bad':d.performance==='GOOD'?'good':d.performance==='VERY GOOD'?'vgood':'unknown');
+   }
+  }catch(e){/* Keep honest empty state when API is unavailable. */}
+ }
+ loadPerformance();
+})();
 </script>
-</body>
-</html>
+</body></html>
