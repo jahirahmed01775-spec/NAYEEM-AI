@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NAYEEM AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10091b;color:white;font-family:Arial,sans-serif}
+.logo{
+position:fixed;top:20px;left:15px;width:76px;height:76px;
+border:3px solid #e9b949;border-radius:50%;background:#21102f;
+color:#ffd76b;font-size:35px;z-index:10;cursor:pointer;
+box-shadow:0 0 12px #a66aff
+}
+.panel{
+display:none;position:fixed;z-index:9;inset:12px;
+overflow:auto;border:3px solid #e7b63f;border-radius:25px;
+padding:15px;background:linear-gradient(145deg,#160b28,#080610);
+box-shadow:0 0 18px #a66aff;
+}
+.panel.open{display:block}
+.header{text-align:center;color:#ffd45c;font-size:27px;font-weight:bold}
+.sub{text-align:center;color:#ddd;margin:8px}
+.close{float:right;background:#6b208c;color:white;border:0;
+border-radius:50%;padding:10px;font-size:20px}
+.stats,.section{
+border:2px solid #b98532;border-radius:15px;padding:12px;
+margin:12px 0;background:#170e25;text-align:center
+}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{font-size:14px}.value{font-size:22px;color:#ffd45c;font-weight:bold}
+h3{color:#e9c15d;margin:8px}
+button{cursor:pointer}
+.times{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.times button{padding:13px 3px;border:2px solid #9149c8;
+border-radius:12px;background:#211034;color:white;font-weight:bold}
+.times button.active{background:#e5b83d;color:#160c20;border-color:#ffe58a}
+.signal{font-size:43px;font-weight:bold;color:#ddd;padding:12px}
+.status{font-size:23px;font-weight:bold;color:#ffd45c}
+.hide{background:#1769bd;color:white;border:0;border-radius:12px;padding:12px 28px}
+.note{font-size:12px;color:#bdb2c8;line-height:1.5}
+</style>
+</head>
+<body>
+
+<button class="logo" onclick="togglePanel()">👑</button>
+
+<main class="panel" id="panel">
+<button class="close" onclick="togglePanel()">✕</button>
+<div class="header">👑 NAYEEM AI</div>
+<div class="sub">AMAR CLUB SIGNAL ANALYSIS</div>
+
+<div class="stats">
+ <div class="stat">WIN RATE<div class="value" id="rate">--</div></div>
+ <div class="stat">ACCURACY<div class="value">--</div></div>
+ <div class="stat">TOTAL WIN<div class="value">--</div></div>
+ <div class="stat">TOTAL LOSS<div class="value">--</div></div>
+</div>
+
+<div class="section">
+<h3>PERFORMANCE</h3>
+<div class="status" id="rating">ডেটা অপেক্ষমাণ</div>
+</div>
+
+<div class="section">
+<h3>⏱ SELECT TIME</h3>
+<div class="times">
+<button onclick="setTime(15,this)">15s</button>
+<button onclick="setTime(30,this)">30s</button>
+<button onclick="setTime(45,this)">45s</button>
+<button class="active" onclick="setTime(60,this)">1 Min</button>
+<button onclick="setTime(180,this)">3 Min</button>
+<button onclick="setTime(300,this)">5 Min</button>
+</div>
+</div>
+
+<div class="section">
+<h3>NEXT SIGNAL</h3>
+<div class="signal" id="signal">WAIT</div>
+<div>COUNTDOWN: <span id="clock">01:00</span></div>
+</div>
+
+<div class="section">
+<h3>RESULT</h3>
+<div id="result">PENDING</div>
+</div>
+
+<div class="section">
+<h3>SIGNAL HISTORY</h3>
+<div id="history">এখনো কোনো যাচাইকৃত ফল নেই</div>
+</div>
+
+<p class="note">
+এটি প্রাথমিক UI। Amar Club-এর অনুমোদিত লাইভ ডেটা সংযোগ এখনো করা হয়নি।
+তাই কোনো বানানো BIG/SMALL সিগন্যাল বা Win Rate দেখানো হচ্ছে না।
+</p>
+<div style="text-align:center">
+<button class="hide" onclick="togglePanel()">HIDE</button>
+</div>
+</main>
+
+<script>
+let seconds=60;
+let remaining=60;
+let timer=null;
+
+function togglePanel(){
+ document.getElementById("panel").classList.toggle("open");
+}
+
+function setTime(value,button){
+ seconds=value;
+ remaining=value;
+ document.querySelectorAll(".times button").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ showClock();
+}
+
+function showClock(){
+ let m=Math.floor(remaining/60);
+ let s=remaining%60;
+ document.getElementById("clock")=
+ document.getElementById("clock");
+ document.getElementById("clock").textContent=
+ String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+}
+
+function tick(){
+ remaining--;
+ if(remaining<0) remaining=seconds;
+ showClock();
+}
+timer=setInterval(tick,1000);
+showClock();
+
+function setPerformance(percent){
+ document.getElementById("rate").textContent=percent+"%";
+ let label="ডেটা পর্যাপ্ত নয়";
+ if(percent>=70 && percent<=79) label="BAD";
+ else if(percent>=80 && percent<=94) label="GOOD";
+ else if(percent>=95 && percent<=100) label="VERY GOOD";
+ document.getElementById("rating").textContent=label;
+}
+</script>
+</body>
+</html>
