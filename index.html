@@ -1,83 +1,52 @@
 <!doctype html>
-<html lang="en">
+<html lang="bn">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#100b17">
-<title>NAYEEM AI — Amar Club Signal Analysis</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#08040e">
+<title>NAYEEM AI — Compact Signal Panel</title>
 <style>
-:root{--bg:#100b17;--panel:#191022;--gold:#e8bd62;--gold2:#ffdf91;--purple:#70418f;--muted:#b9afc4;--green:#63c58a;--red:#df6868}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0,#30203f 0,#100b17 55%);color:#f8f3fa;font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;min-height:100vh}
-.launcher{position:fixed;z-index:20;left:16px;top:16px;width:78px;height:78px;border-radius:50%;border:3px solid var(--gold);background:linear-gradient(145deg,#39204d,#100b17);box-shadow:0 0 0 4px #6f438b55,0 0 22px #c69a4b66;color:var(--gold2);font-size:35px;cursor:pointer}
-.launcher small{display:block;font-size:8px;letter-spacing:.5px;color:#fff;font-weight:800}
-.panel{display:none;position:fixed;z-index:15;inset:10px;max-width:760px;margin:auto;overflow:auto;padding:14px;border:2px solid var(--gold);border-radius:25px;background:linear-gradient(155deg,#21152d,#0e0a14 70%);box-shadow:0 0 24px #c99b4b44}
-.panel.open{display:block}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:clamp(23px,5vw,34px);font-weight:900;letter-spacing:1px;color:var(--gold2);text-shadow:0 2px 12px #b77c3d55}.sub{font-size:11px;color:#d7c7e3;letter-spacing:1.2px}.close{border:1px solid var(--gold);border-radius:50%;background:#281832;color:white;width:42px;height:42px;font-size:22px}
-.rule{height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:12px 0}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.tile,.section{border:1px solid #9c753e;border-radius:15px;background:linear-gradient(145deg,#24172f,#120d19);padding:12px}.tile{text-align:center}.tile b{display:block;color:var(--gold2);font-size:22px;margin-top:3px}.label{font-size:11px;color:var(--muted);letter-spacing:1px}
-.section{margin-top:10px}.section h2{font-size:14px;letter-spacing:1px;color:var(--gold2);margin:0 0 10px}
-.rating{text-align:center;font-weight:900;font-size:20px;letter-spacing:1.5px}.rating.good{color:#9be6b2}.rating.bad{color:#ff9292}.rating.vgood{color:#ffe29a}.rating.unknown{color:#d1c5d8}
-.times{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.times button{padding:12px 3px;border-radius:11px;border:1px solid #9263ad;background:#241632;color:white;font-weight:750}.times button.active{background:linear-gradient(135deg,#e9c36f,#9e7130);color:#1b1220;border-color:#ffe3a0}
-.signal{text-align:center;font-size:clamp(36px,9vw,54px);font-weight:950;letter-spacing:2px;color:#e8dce9}.signal.wait{font-size:32px;color:#d8c7df}.count{text-align:center;color:var(--gold2);font-size:24px;font-weight:800;margin-top:3px}
-.result{text-align:center;font-weight:800;color:#d7c9df}.history{color:var(--muted);font-size:13px;line-height:1.6}.actions{text-align:center;margin:14px}.hide{border:1px solid #8d6aa7;border-radius:12px;background:#302044;color:white;font-weight:800;padding:12px 34px}
-.note{font-size:11px;line-height:1.5;color:#a99db4;margin:10px 2px 2px}
-@media(min-width:650px){.panel{inset:20px auto;width:min(92vw,700px);padding:20px}.stats{grid-template-columns:repeat(4,1fr)}}
-</style>
-</head>
-<body>
-<button class="launcher" id="launcher" aria-label="Open NAYEEM AI panel">👑<small>NAYEEM AI</small></button>
-<main class="panel" id="panel" aria-label="NAYEEM AI signal panel">
- <div class="top"><div><div class="brand">👑 NAYEEM AI</div><div class="sub">AMAR CLUB SIGNAL ANALYSIS</div></div><button class="close" id="close" aria-label="Hide panel">×</button></div>
- <div class="rule"></div>
- <div class="stats">
-  <div class="tile"><span class="label">WIN RATE</span><b id="winRate">—</b></div>
-  <div class="tile"><span class="label">ACCURACY</span><b id="accuracy">—</b></div>
-  <div class="tile"><span class="label">TOTAL WIN</span><b id="wins">—</b></div>
-  <div class="tile"><span class="label">TOTAL LOSS</span><b id="losses">—</b></div>
- </div>
- <section class="section"><h2>PERFORMANCE</h2><div class="rating unknown" id="rating">INSUFFICIENT DATA</div></section>
- <section class="section"><h2>SELECT TIME</h2><div class="times" id="times">
-  <button data-seconds="15">15s</button><button data-seconds="30">30s</button><button data-seconds="45">45s</button>
-  <button data-seconds="60" class="active">1 Min</button><button data-seconds="180">3 Min</button><button data-seconds="300">5 Min</button>
- </div></section>
- <section class="section"><h2>NEXT SIGNAL</h2><div class="signal wait" id="signal">WAIT</div><div class="count" id="countdown">01:00</div><div class="result" id="result">No verified live signal source connected</div></section>
- <section class="section"><h2>SIGNAL HISTORY</h2><div class="history" id="history">No verified results yet.</div></section>
- <p class="note">This interface does not invent signals or performance figures. Connect an authorized Amar Club data source before displaying BIG/SMALL predictions. Performance labels require at least 5 settled results: 70–79% BAD, 80–94% GOOD, 95%+ VERY GOOD.</p>
- <div class="actions"><button class="hide" id="hide">HIDE PANEL</button></div>
-</main>
-<script>
-(()=> {
- const panel=document.getElementById('panel'), launcher=document.getElementById('launcher');
- const open=()=>{panel.classList.add('open');launcher.style.display='none'};
- const hide=()=>{panel.classList.remove('open');launcher.style.display='block'};
- launcher.addEventListener('click',open);
- document.getElementById('close').addEventListener('click',hide);
- document.getElementById('hide').addEventListener('click',hide);
- let duration=60,remaining=60;
- const clock=document.getElementById('countdown');
- function drawClock(){const m=Math.floor(remaining/60),s=remaining%60;clock.textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')}
- document.querySelectorAll('#times button').forEach(btn=>btn.addEventListener('click',()=>{
-  document.querySelectorAll('#times button').forEach(x=>x.classList.remove('active'));
-  btn.classList.add('active');duration=Number(btn.dataset.seconds);remaining=duration;drawClock();
- }));
- setInterval(()=>{remaining=remaining>0?remaining-1:duration;drawClock()},1000);drawClock();
- // Backend status/performance can be wired after confirming the deployed API URL.
- const API_BASE=window.NAYEEM_API_BASE||'';
- async function loadPerformance(){
-  if(!API_BASE)return;
-  try{
-   const r=await fetch(API_BASE+'/api/performance');if(!r.ok)return;
-   const d=await r.json();
-   if(d.win_rate_percent!==null){
-    document.getElementById('winRate').textContent=d.win_rate_percent+'%';
-    document.getElementById('accuracy').textContent=d.accuracy_percent+'%';
-    document.getElementById('wins').textContent=d.wins;
-    document.getElementById('losses').textContent=d.losses;
-    const el=document.getElementById('rating');el.textContent=d.performance;
-    el.className='rating '+(d.performance==='BAD'?'bad':d.performance==='GOOD'?'good':d.performance==='VERY GOOD'?'vgood':'unknown');
-   }
-  }catch(e){/* Keep honest empty state when API is unavailable. */}
- }
- loadPerformance();
-})();
-</script>
-</body></html>
+:root{--g:#ffca28;--g2:#ff9418;--p:#a52cff;--bg:#090510;--green:#37ee55;--red:#ff4058;--white:#fff8ff}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;font-family:system-ui,Arial,sans-serif;color:var(--white);background:radial-gradient(ellipse at 50% 0,#281044 0,#0b0613 48%,#050308 100%)}body{min-height:100dvh;overflow:hidden}.glow{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 0 25%,#7b16d522,transparent 35%),radial-gradient(ellipse at 100% 80%,#9c28ff22,transparent 35%)}
+.hide{display:none!important}
+.launcher{position:fixed;z-index:1001;left:16px;top:22px;width:58px;height:58px;padding:2px;border:2px solid var(--g);border-radius:50%;background:#08040e;box-shadow:0 0 9px var(--g),0 0 20px #9d25ff;touch-action:none;cursor:grab;user-select:none}.launcher img{width:100%;height:100%;display:block;object-fit:cover;border-radius:50%}
+.hint{position:fixed;z-index:1000;left:82px;top:38px;padding:6px 9px;border:1px solid var(--p);border-radius:9px;background:#180b29;color:white;font-size:10px;pointer-events:none}
+.panel{touch-action:none;position:fixed;z-index:999;left:50%;top:50%;transform:translate(-50%,-50%);width:min(252px,76vw);max-height:58dvh;overflow:auto;padding:7px;border:2px solid var(--g);border-radius:17px;background:linear-gradient(145deg,#190a29f7,#08040df8 58%,#19082af7);box-shadow:0 0 10px #ffc928,0 0 24px #a020ff99,inset 0 0 16px #8b27ff25;display:none;scrollbar-width:thin;scrollbar-color:#a42cff #100819}.panel.open{display:block}
+.head{display:flex;align-items:center;gap:6px;padding:1px 1px 6px;border-bottom:1px solid #a34aff88;touch-action:none;cursor:grab;user-select:none}.head:active{cursor:grabbing}.logo{width:39px;height:39px;flex:0 0 39px;border:1.5px solid var(--g);border-radius:50%;object-fit:cover;box-shadow:0 0 8px #a020ff}.brand{min-width:0;flex:1}.brand h1{margin:0;color:#ffd34a;font-size:17px;line-height:1.05;font-weight:950;text-shadow:0 0 8px #ff9d00}.brand p{margin:3px 0 0;color:#ead7ff;font-size:8px;font-weight:800;letter-spacing:.2px}.live{margin-top:2px;color:#c8ffce;font-size:8px}.live:before{content:"";display:inline-block;width:5px;height:5px;margin-right:4px;border-radius:50%;background:#ffc928;box-shadow:0 0 5px #ffc928}.head-actions{display:flex;gap:4px}.btn{border:1px solid var(--p);border-radius:8px;padding:5px 7px;background:#210d36;color:white;font-size:9px;font-weight:850;cursor:pointer}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;margin:4px 0}.stat{min-width:0;padding:4px 1px;text-align:center;border:1px solid #a34aff;border-radius:8px;background:linear-gradient(145deg,#1b0c2a,#08050e)}.stat span{display:block;font-size:7px;line-height:1.1;color:#e1d2ed}.stat b{display:block;margin-top:2px;font-size:14px;line-height:1.05}.stat:nth-child(1) b,.stat:nth-child(3) b{color:#48f15a}.stat:nth-child(4) b{color:#ff5368}
+.cols{display:grid;grid-template-columns:.82fr 1.18fr;gap:5px}.box{min-width:0;padding:5px;border:1.4px solid var(--g);border-radius:12px;background:linear-gradient(145deg,#190b2a,#08050d);box-shadow:0 0 6px #ffb90044,inset 0 0 10px #7c20d522}.label{text-align:center;margin:0 0 5px;color:#ffdf68;font-size:9px;font-weight:950}.time-picker{position:relative}.time-menu-btn{width:100%;padding:8px 4px;border:1px solid #b52cff;border-radius:9px;background:linear-gradient(#2b1048,#10091c);color:#ffe16b;font-size:11px;font-weight:950;cursor:pointer}.time-menu{position:absolute;z-index:20;top:calc(100% + 4px);left:50%;transform:translateX(-50%);width:170px;display:none;grid-template-columns:repeat(2,1fr);gap:4px;padding:6px;border:1px solid var(--g);border-radius:10px;background:#100819;box-shadow:0 5px 18px #000c,0 0 10px #a328ff88}.time-menu.open{display:grid}.time-option{padding:7px 2px;border:1px solid var(--p);border-radius:7px;background:#210d36;color:white;font-size:10px;font-weight:900;cursor:pointer}.time-option.active{background:linear-gradient(#ffe66b,#ff9e00);color:#170b00;border-color:#fff08a}
+.mini-info{display:flex;justify-content:space-between;gap:4px;margin-top:7px;padding:5px 5px;border:1px solid #8f38c9;border-radius:7px;background:#0b0612;color:#cdb8df;font-size:7px;font-weight:800}.mini-info b{color:#ffdc62;font-size:8px;margin-left:2px}
+.signal{text-align:center;display:flex;flex-direction:column;justify-content:center;min-height:88px}.signal-tag{align-self:center;padding:4px 9px;border:1px solid var(--p);border-radius:18px;background:#250d3b;font-size:9px;font-weight:900}.signal-value{margin:4px 0 1px;font-size:clamp(30px,8vw,39px);line-height:1;font-weight:1000;letter-spacing:1px;text-shadow:0 0 10px currentColor}.big{color:#26eaff}.small{color:#ff526d}.wait{color:#ffda43}.timer-label{font-size:9px;color:#eee}.countdown{color:#ffe06a;font-size:21px;font-weight:950}.confidence{margin-top:2px;color:#eee;font-size:9px}.result{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-top:6px;padding:6px 8px;border:1.5px solid var(--g);border-radius:10px;background:#0a0611;font-size:9px;font-weight:900}.result-pill{padding:4px 8px;border:1px solid #32f04a;border-radius:16px;background:#123b19;color:#7dff86;font-size:10px}.result-status{max-width:85px;text-align:right;font-size:8px;color:#ddd}
+@media(max-width:340px){.panel{width:80vw;padding:6px}.logo{width:35px;height:35px;flex-basis:35px}.brand h1{font-size:15px}.stat span{font-size:6px}.stat b{font-size:12px}.box{padding:5px}}
+</style></head><body>
+<div class="glow"></div>
+<button class="launcher" id="launcher" aria-label="Open NAYEEM AI"><img src="assets/nayeem-logo.png" alt="NAYEEM AI"></button>
+<div class="hint" id="hint">লোগোতে চাপ দিন</div>
+<section class="panel" id="panel" aria-label="NAYEEM AI floating panel">
+<header class="head" id="panelGrab">
+<img class="logo" src="assets/nayeem-logo.png" alt="NAYEEM AI logo">
+<div class="brand"><h1>NAYEEM AI</h1><p>AMAR CLUB SIGNAL ANALYSIS</p><div class="live" id="connectionText">ডেটা সংযোগ যাচাই হচ্ছে</div></div>
+<div class="head-actions"><button class="btn" id="refreshBtn" type="button">↻</button><button class="btn" id="hideBtn" type="button">HIDE</button></div>
+</header>
+<div class="stats"><div class="stat"><span>🏆 WIN RATE</span><b id="winRate">—</b></div><div class="stat"><span>🎯 ACCURACY</span><b id="accuracy">—</b></div><div class="stat"><span>📊 TOTAL WIN</span><b id="wins">0</b></div><div class="stat"><span>✖ TOTAL LOSS</span><b id="losses">0</b></div></div>
+<div class="cols">
+<div class="box"><div class="label">◷ SELECT TIME</div><div class="time-picker"><button class="time-menu-btn" id="timeMenuBtn" type="button" aria-expanded="false">1 Min ▾</button><div class="time-menu" id="timeMenu"><button class="time-option" data-sec="15" type="button">15 Sec</button><button class="time-option" data-sec="30" type="button">30 Sec</button><button class="time-option" data-sec="45" type="button">45 Sec</button><button class="time-option active" data-sec="60" type="button">1 Min</button><button class="time-option" data-sec="180" type="button">3 Min</button><button class="time-option" data-sec="300" type="button">5 Min</button></div><div class="mini-info confidence-mini"><span>🎯 CONFIDENCE</span><b id="confidenceMini">—</b></div></div></div>
+<div class="box signal"><div class="signal-tag">⚡ NEXT SIGNAL</div><div class="signal-value wait" id="signalValue">WAIT</div><div class="timer-label">COUNTDOWN</div><div class="countdown" id="countdown">01:00</div><div class="confidence" id="confidenceLine">Confidence: —</div></div>
+</div>
+<div class="result"><span>◈ LAST RESULT</span><span class="result-pill" id="lastResult">WAIT</span><span class="result-status" id="lastStatus">NO RESULT</span></div>
+</section>
+<script>(()=>{'use strict';const $=id=>document.getElementById(id),panel=$('panel'),launcher=$('launcher');let timeframe=60,remaining=60,clock=null,apiAvailable=false;
+const clamp=(v,a,b)=>Math.max(a,Math.min(v,b));
+function place(el,key,x,y){const maxX=Math.max(4,innerWidth-el.offsetWidth-4),maxY=Math.max(4,innerHeight-el.offsetHeight-4);x=clamp(x,4,maxX);y=clamp(y,4,maxY);el.style.left=x+'px';el.style.top=y+'px';el.style.right='auto';el.style.bottom='auto';el.style.transform='none';try{localStorage.setItem(key,JSON.stringify({x,y}))}catch(e){}}
+function restore(el,key,center){try{const p=JSON.parse(localStorage.getItem(key));if(p&&Number.isFinite(p.x)&&Number.isFinite(p.y)){place(el,key,p.x,p.y);return}}catch(e){}if(center){el.style.left='50%';el.style.top='50%';el.style.transform='translate(-50%,-50%)'}}
+function dragPanel(handle,element,key){let active=false,moved=false,sx=0,sy=0,ox=0,oy=0;handle.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;active=true;moved=false;sx=e.clientX;sy=e.clientY;const r=element.getBoundingClientRect();ox=r.left;oy=r.top;handle.setPointerCapture(e.pointerId);e.preventDefault()});handle.addEventListener('pointermove',e=>{if(!active)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)>3||Math.abs(dy)>3)moved=true;if(moved){e.preventDefault();place(element,key,ox+dx,oy+dy)}});const end=()=>{active=false};handle.addEventListener('pointerup',end);handle.addEventListener('pointercancel',end)}
+function dragLauncher(){let active=false,moved=false,sx=0,sy=0,ox=0,oy=0;launcher.addEventListener('pointerdown',e=>{active=true;moved=false;sx=e.clientX;sy=e.clientY;const r=launcher.getBoundingClientRect();ox=r.left;oy=r.top;launcher.setPointerCapture(e.pointerId);e.preventDefault()});launcher.addEventListener('pointermove',e=>{if(!active)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)>5||Math.abs(dy)>5)moved=true;if(moved)place(launcher,'nayeem-logo-position',ox+dx,oy+dy)});launcher.addEventListener('pointerup',()=>{if(active&&!moved)openPanel();active=false});launcher.addEventListener('pointercancel',()=>active=false)}
+function openPanel(){panel.classList.add('open');$('hint').classList.add('hide');restore(panel,'nayeem-panel-position',true);refreshAll()}function hidePanel(){panel.classList.remove('open');$('hint').classList.remove('hide')}
+dragLauncher();
+// Whole panel can be moved by dragging any non-interactive area. Buttons remain clickable.
+(function enableWholePanelDrag(){let active=false,moved=false,sx=0,sy=0,ox=0,oy=0;panel.addEventListener('pointerdown',e=>{if(e.target.closest('button,a,input,select,textarea,.time-menu'))return;active=true;moved=false;sx=e.clientX;sy=e.clientY;const r=panel.getBoundingClientRect();ox=r.left;oy=r.top;panel.setPointerCapture(e.pointerId);e.preventDefault()});panel.addEventListener('pointermove',e=>{if(!active)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)>3||Math.abs(dy)>3)moved=true;if(moved){e.preventDefault();place(panel,'nayeem-panel-position',ox+dx,oy+dy)}});const end=()=>{active=false};panel.addEventListener('pointerup',end);panel.addEventListener('pointercancel',end)})();
+restore(launcher,'nayeem-logo-position',false);$('hideBtn').addEventListener('click',hidePanel);$('refreshBtn').addEventListener('click',refreshAll);
+const menu=$('timeMenu'),menuBtn=$('timeMenuBtn');menuBtn.addEventListener('click',()=>{const opened=menu.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(opened))});menu.addEventListener('click',e=>{const b=e.target.closest('[data-sec]');if(!b)return;timeframe=Number(b.dataset.sec);remaining=timeframe;menuBtn.textContent=b.textContent+' ▾';menu.querySelectorAll('.time-option').forEach(x=>x.classList.toggle('active',x===b));menu.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');renderClock();refreshSignal()});document.addEventListener('pointerdown',e=>{if(!e.target.closest('.time-picker')){menu.classList.remove('open');menuBtn.setAttribute('aria-expanded','false')}});
+function renderClock(){const m=Math.floor(remaining/60),s=remaining%60;$('countdown').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')}function startClock(){if(clock)clearInterval(clock);renderClock();clock=setInterval(()=>{remaining=Math.max(0,remaining-1);renderClock();if(!remaining){remaining=timeframe;renderClock();refreshSignal()}},1000)}
+async function getJson(path){const r=await fetch(path,{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);return r.json()}
+async function refreshSignal(){try{const d=await getJson('/api/current-signal?timeframe_seconds='+timeframe);apiAvailable=!!d.live_data_connected;const s=d.signal;if(!s){$('confidenceMini').textContent='—';$('signalValue').textContent='WAIT';$('signalValue').className='signal-value wait';$('confidenceLine').textContent='Confidence: —';$('confidenceMini').textContent='—';$('lastResult').textContent='WAIT';$('lastStatus').textContent='NO RESULT';return}const p=s.prediction||'WAIT';$('signalValue').textContent=p;$('signalValue').className='signal-value '+(p==='BIG'?'big':p==='SMALL'?'small':'wait');$('lastResult').textContent=s.actual_result||p;$('lastStatus').textContent=s.status||'PENDING';$('confidenceLine').textContent=Number.isFinite(s.confidence_percent)?'Confidence: '+Number(s.confidence_percent).toFixed(1)+'%':'Confidence: —';$('confidenceMini').textContent=Number.isFinite(s.confidence_percent)?Number(s.confidence_percent).toFixed(1)+'%':'—'}catch(e){apiAvailable=false;$('signalValue').textContent='WAIT';$('signalValue').className='signal-value wait';$('confidenceLine').textContent='Confidence: —';$('confidenceMini').textContent='—';$('lastResult').textContent='WAIT';$('lastStatus').textContent='NO DATA'}}
+async function refreshPerformance(){try{const d=await getJson('/api/performance?timeframe_seconds='+timeframe);$('winRate').textContent=d.win_rate_percent==null?'—':d.win_rate_percent+'%';$('accuracy').textContent=d.accuracy_percent==null?'—':d.accuracy_percent+'%';$('wins').textContent=d.wins??0;$('losses').textContent=d.losses??0}catch(e){$('winRate').textContent='—';$('accuracy').textContent='—'}}async function refreshAll(){await Promise.all([refreshSignal(),refreshPerformance()]);$('connectionText').textContent=apiAvailable?'API CONNECTED':'ডেটা সংযোগ নেই'}window.addEventListener('resize',()=>{for(const [el,key] of [[launcher,'nayeem-logo-position'],[panel,'nayeem-panel-position']])if(el.classList.contains('open')||el===launcher){const r=el.getBoundingClientRect();place(el,key,r.left,r.top)}});startClock();setInterval(()=>{if(panel.classList.contains('open'))refreshAll()},15000);
+})();</script></body></html>
